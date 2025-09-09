@@ -1,0 +1,89 @@
+
+/**
+ * description of class TicketMachine here.
+ *
+ * @author (zikri)
+ */
+public class TicketMachine
+{
+    // instance variables - replace the example below with your own
+    private int price;
+    private int balance;
+    private int total;
+
+    /**
+     * Constructor for objects of class TicketMachine
+     */
+    public TicketMachine(int cost)
+    {
+        // initialise instance variables
+        price = cost;
+        balance = 0;
+        total = 0;
+    }
+
+    /**
+     *return the price of ticket
+     */
+    public int getPrice()
+    {
+        // put your code here
+        return price;
+    }
+    
+    /**
+     *return the amount of money
+     */
+    public int getBalance()
+    {
+        // put your code here
+        return balance;
+    }
+    
+    
+    /**
+     *recieve an amount of money
+     */
+    public void insertMoney(int amount)
+    {
+        // put your code here
+        if (amount > 0 ) {
+            balance += amount ;
+        }else{
+            System.out.println("use a positive amount rather than" + amount);
+            
+        }
+    }      
+    
+    /**
+     *return the amount of money
+     */
+    public void printTicket()
+    {
+        if(balance >= price){
+        // put your code here
+        
+            System.out.println("##################");
+            System.out.println("# The BlueJ Line");
+            System.out.println("# Ticket");
+            System.out.println("# " + price + " cents.");
+            System.out.println("##################");
+            System.out.println();
+
+            // Update the total collected with the price.
+
+            total = total + price;
+
+            // Reduce the balance by the price.
+            balance = balance - price;
+        
+    }else{
+        System.out.println("You must insert at least: " + (price  - balance )
+        + "more cents.");
+    }
+    
+    
+    
+    }
+}
+    
